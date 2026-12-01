@@ -1,26 +1,458 @@
 @import "tailwindcss";
 
+/*
+ * Dobra Lact brand system — "dimineața la munte".
+ *
+ * Ground: milk and cream, warmed by a low sun. Never flat white: every surface
+ * carries a soft radial light and a fine paper grain.
+ * Pine: the forest around the dairy, for deep sections and type.
+ * Berry: the heart crest from the bottle label. Used for the mark and payoffs.
+ * Butter / sun: the warm light. Highlights, stars, the dawn sky.
+ * Cap blue: the bottle cap. Tiny accent only (focus ring, map pin).
+ *
+ * Type: Fraunces with the SOFT axis turned up (creamy, rounded serifs; italic
+ * with WONK for warmth), Figtree for reading, Caveat for handwritten notes —
+ * the voice of the people who make it.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --milk: #fffaf1;
+  --cream: #f7ecd8;
+  --oat: #ecdcbf;
+  --crust: #d9c29a;
+  --butter: #f5c96b;
+  --sun: #f2a54a;
+  --berry: #8e2633;
+  --berry-deep: #5a1520;
+  --pine: #1f4631;
+  --pine-deep: #11291d;
+  --moss: #5f8a62;
+  --sage: #a9c3b0;
+  --mist: #cfe0d8;
+  --cap: #2756c9;
+  --ink: #2a1f16;
+  --ink-soft: #5b4a3a;
+
+  --ease-cream: cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter: clamp(1.25rem, 5vw, 3.5rem);
+  --header-h: 4.25rem;
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-milk: var(--milk);
+  --color-cream: var(--cream);
+  --color-oat: var(--oat);
+  --color-crust: var(--crust);
+  --color-butter: var(--butter);
+  --color-sun: var(--sun);
+  --color-berry: var(--berry);
+  --color-berry-deep: var(--berry-deep);
+  --color-pine: var(--pine);
+  --color-pine-deep: var(--pine-deep);
+  --color-moss: var(--moss);
+  --color-sage: var(--sage);
+  --color-mist: var(--mist);
+  --color-cap: var(--cap);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-caveat), "Segoe Print", cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---------- base ---------- */
+html {
+  background: var(--milk);
+  -webkit-text-size-adjust: 100%;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100svh;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  background: var(--milk);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--butter);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cap);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* Paper grain over everything. Fixed, pointer-transparent, very quiet. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.15  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- surfaces ---------- */
+.surface-milk {
+  background:
+    radial-gradient(90% 50% at 85% 0%, rgb(245 201 107 / 0.16), transparent 60%),
+    radial-gradient(70% 40% at 0% 100%, rgb(236 220 191 / 0.55), transparent 70%),
+    var(--milk);
+}
+.surface-cream {
+  background:
+    radial-gradient(80% 60% at 15% 0%, rgb(255 250 241 / 0.9), transparent 60%),
+    radial-gradient(70% 50% at 100% 100%, rgb(245 201 107 / 0.18), transparent 65%),
+    var(--cream);
+}
+.surface-pine {
+  background:
+    radial-gradient(80% 50% at 80% 0%, rgb(245 201 107 / 0.14), transparent 60%),
+    radial-gradient(70% 60% at 0% 100%, rgb(95 138 98 / 0.28), transparent 65%),
+    linear-gradient(180deg, var(--pine), var(--pine-deep));
+  color: var(--milk);
+}
+.surface-berry {
+  background:
+    radial-gradient(70% 70% at 50% 0%, rgb(245 201 107 / 0.18), transparent 60%),
+    linear-gradient(170deg, #9b2c3a, var(--berry-deep));
+  color: var(--milk);
+}
+
+/* ---------- type ---------- */
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  letter-spacing: -0.02em;
+}
+.soft-italic {
+  font-style: italic;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+}
+.type-hero {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  font-weight: 560;
+  font-size: clamp(3.3rem, min(15.5vw, 11svh), 9.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+.type-h2 {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  font-weight: 540;
+  font-size: clamp(2.5rem, 10.5vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+.type-h3 {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  font-weight: 560;
+  font-size: clamp(1.6rem, 6.4vw, 2.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+.type-lead {
+  font-size: clamp(1.06rem, 4.1vw, 1.3rem);
+  line-height: 1.55;
+  max-width: 36rem;
+}
+.type-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+/* Eyebrow prefix: a single milk drop. */
+.type-eyebrow::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.75rem;
+  background: currentColor;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  clip-path: path("M4.4 0 C4.4 0 0 5.2 0 7.6 A4.4 4.4 0 0 0 8.8 7.6 C8.8 5.2 4.4 0 4.4 0Z");
+  transform: scale(0.95);
+}
+.type-hand {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+/* SplitText line masks get breathing room so italic overhangs and descenders are never clipped. */
+.sl-mask,
+.sc-mask {
+  padding: 0.06em 0.1em 0.14em;
+  margin: -0.06em -0.1em -0.14em;
+}
+
+/* No-flash for intro headlines: hidden until JS splits them; shown anyway after 2.5s if JS fails. */
+html.js-motion [data-intro] {
+  visibility: hidden;
+  animation: show-anyway 0s 2.5s forwards;
+}
+@keyframes show-anyway {
+  to {
+    visibility: visible;
+  }
+}
+
+/* The hero milk flood only exists when GSAP drives it. */
+[data-flood] {
+  visibility: hidden;
+}
+
+/* Milk curtain on first load. Only with JS + motion; otherwise it never shows. */
+.curtain {
+  display: none;
+}
+html.js-motion .curtain {
+  display: flex;
+}
+
+/* ---------- controls ---------- */
+.btn {
+  --h: 3.4rem;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: var(--h);
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.98rem;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform 0.4s var(--ease-cream),
+    box-shadow 0.4s var(--ease-cream),
+    background-color 0.3s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active {
+  transform: scale(0.96);
+}
+/* A milk fill rises inside the button on hover. */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--fill, var(--milk));
+  transform: translateY(102%);
+  transition: transform 0.55s var(--ease-cream);
+}
+@media (hover: hover) {
+  .btn:hover::before {
+    transform: translateY(0);
+  }
+}
+.btn-pine {
+  --fill: var(--berry);
+  background: var(--pine);
+  color: var(--milk);
+  box-shadow: 0 14px 30px -14px rgb(17 41 29 / 0.7);
+}
+.btn-berry {
+  --fill: var(--pine);
+  background: var(--berry);
+  color: var(--milk);
+  box-shadow: 0 14px 30px -14px rgb(90 21 32 / 0.7);
+}
+.btn-milk {
+  --fill: var(--butter);
+  background: var(--milk);
+  color: var(--pine-deep);
+  box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.35);
+}
+.btn-ghost {
+  --fill: rgb(42 31 22 / 0.08);
+  border: 1.5px solid rgb(42 31 22 / 0.2);
+  color: var(--ink);
+  background: rgb(255 250 241 / 0.5);
+  backdrop-filter: blur(8px);
+}
+.btn-ghost-light {
+  --fill: rgb(255 250 241 / 0.16);
+  border: 1.5px solid rgb(255 250 241 / 0.4);
+  color: var(--milk);
+}
+
+/* ---------- milk motifs ---------- */
+
+/* A living wave edge. The SVG is twice as wide and slides forever. */
+.wave {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  animation: wave-slide var(--wave-speed, 9s) linear infinite;
+}
+@keyframes wave-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Thin milk line that fills with scroll (product progress, dividers). */
+.milk-line {
+  height: 3px;
+  border-radius: 99px;
+  background: rgb(42 31 22 / 0.12);
+  overflow: hidden;
+}
+.milk-line > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: currentColor;
+  transform-origin: 0 50%;
+}
+
+/* Arch frame: the window the photos sit in, like a dairy door at dawn. */
+.arch {
+  border-radius: 999px 999px 1.75rem 1.75rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Steam over hot food. */
+.steam path {
+  stroke-dasharray: 60;
+  animation: steam 3.4s ease-in-out infinite;
+}
+.steam path:nth-child(2) {
+  animation-delay: 0.9s;
+}
+.steam path:nth-child(3) {
+  animation-delay: 1.7s;
+}
+@keyframes steam {
+  0% {
+    stroke-dashoffset: 60;
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  35% {
+    opacity: 0.85;
+  }
+  100% {
+    stroke-dashoffset: -60;
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+/* ---------- products ---------- */
+.product-track {
+  display: flex;
+  gap: 1rem;
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.product-track::-webkit-scrollbar {
+  display: none;
+}
+.product-track > * {
+  flex: 0 0 min(78vw, 22rem);
+  scroll-snap-align: center;
+}
+/* When the scroll pin drives it, the track stops scrolling natively. */
+.product-track.is-driven {
+  overflow: visible;
+  scroll-snap-type: none;
+  width: max-content;
+}
+
+/* ---------- marquee ---------- */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+/* ---------- layout ---------- */
+.wrap {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+:where(section)[id] {
+  scroll-margin-top: calc(var(--header-h) + 0.5rem);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0.75rem;
+  z-index: 90;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* Full-screen menu. Closed dialogs stay hidden by the user agent. */
+.site-menu[open] {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100svh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+}
+.site-menu::backdrop {
+  background: transparent;
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave,
+  .steam path {
+    animation: none;
+  }
+  html.js-motion [data-intro] {
+    visibility: visible;
+    animation: none;
+  }
 }
